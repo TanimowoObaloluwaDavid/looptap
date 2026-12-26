@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LoopTap</string>
+    <string name="accessibility_service_summary">Records taps and swipes, then replays them across apps.</string>
+    <string name="accessibility_service_description">LoopTap uses Android\'s accessibility gesture engine to record the taps and swipes you make on other apps and replay them as automatic touches. It does not read screen content or collect personal data. You can turn it off at any time in Android Settings.</string>
+</resources>

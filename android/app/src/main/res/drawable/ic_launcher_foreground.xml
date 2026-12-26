@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Repeating signal loop with a mint node in the gap -->
+    <path
+        android:pathData="M72.35,49.08 A19,19 0 1 1 62.03,36.78"
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#FF6B3D"
+        android:strokeWidth="7"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <!-- The tap point -->
+    <path
+        android:pathData="M48.5,54 A5.5,5.5 0 1 1 59.5,54 A5.5,5.5 0 1 1 48.5,54 Z"
+        android:fillColor="#FF6B3D" />
+    <!-- Repeat node -->
+    <path
+        android:pathData="M64.5,41.79 A4.05,4.05 0 1 1 72.6,41.79 A4.05,4.05 0 1 1 64.5,41.79 Z"
+        android:fillColor="#9EE7C0" />
+</vector>
