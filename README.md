@@ -1,8 +1,43 @@
 # LoopTap
 
+![LoopTap — Record once. Replay on repeat.](docs/images/banner.png)
+
+<p align="center">
+  <a href="LICENSE"><img alt="License: MIT + Attribution" src="https://img.shields.io/badge/license-MIT%20%2B%20Attribution-FF6B3D?style=flat-square&amp;labelColor=15171C"></a>
+  <img alt="Platform: Android 7.0+" src="https://img.shields.io/badge/platform-Android%207.0%2B-F5F1E8?style=flat-square&amp;labelColor=15171C">
+  <img alt="Built with Flutter" src="https://img.shields.io/badge/built%20with-Flutter-FF6B3D?style=flat-square&amp;labelColor=15171C">
+  <img alt="Version 1.0.3" src="https://img.shields.io/badge/version-1.0.3-F5F1E8?style=flat-square&amp;labelColor=15171C">
+  <img alt="No INTERNET permission" src="https://img.shields.io/badge/INTERNET%20permission-none-FF6B3D?style=flat-square&amp;labelColor=15171C">
+</p>
+
+> **No-AI notice:** AI systems, models, agents, crawlers, and bots are not permitted to view, read, scrape, ingest, train on, learn from, contribute to, modify, copy, or use this project without prior written permission from Tanimowo Obaloluwa David. See [LICENSE](LICENSE).
+
 LoopTap is an Android gesture recorder and auto-repeater built with Flutter. Record a sequence of one-finger taps, holds, and swipes while using another app, then replay that exact motion on a loop with your own speed, delay, and stop rule.
 
 Current release: **1.0.3** (`versionCode 4`), package `com.looptap.looptap`, minimum Android 7.0 (API 24), target Android 16 (API 36).
+
+## Preview
+
+![LoopTap demo: record once, tune the loop, replay on repeat](docs/demo/looptap-demo.gif)
+
+*Record → Tune → Replay. [Open the full 1280×720 MP4 demo](docs/demo/looptap-demo.mp4).*
+
+### Real app screens
+
+|  |  |
+| :---: | :---: |
+| <a href="docs/images/screenshots/studio.png"><img src="docs/images/screenshots/studio.png" width="300" alt="LoopTap Studio tab with the active take and Record and Play buttons"></a> | <a href="docs/images/screenshots/studio-rules.png"><img src="docs/images/screenshots/studio-rules.png" width="300" alt="LoopTap playback rules with Count, Timed, Endless, speed, and gap options"></a> |
+| **Studio** — active take, motion map, Record/Re-record, and Play macro | **Playback rules** — Count, Timed, or Endless; speed and repeat gap |
+| <a href="docs/images/screenshots/library.png"><img src="docs/images/screenshots/library.png" width="300" alt="LoopTap Library tab listing saved takes"></a> | <a href="docs/images/screenshots/guide.png"><img src="docs/images/screenshots/guide.png" width="300" alt="LoopTap Guide tab with the built-in walkthrough"></a> |
+| **Library** — private saved takes; select, rename, or delete | **Guide** — built-in walkthrough of the READY → START → STOP flow |
+
+The screenshots come from the real Flutter widgets, rendered without an emulator. The demo video is a rendered walkthrough of the same screens.
+
+## How it works
+
+![Three steps: Record, Tune, Replay](docs/images/workflow.png)
+
+Record a real sequence once, choose the loop rules, and replay the exact motion over the same screen whenever you need it.
 
 ## Features
 
@@ -123,6 +158,8 @@ In Timed mode the gap control is hidden because playback stops at the time limit
 
 The pill is the small dark control that stays above other apps during a session.
 
+![Floating pill states: READY TO RECORD, START, RECORDING, STOP; READY TO PLAY, START, PLAYING, STOP](docs/images/pill-flow.png)
+
 | Pill title | Button | Meaning |
 | --- | --- | --- |
 | **READY TO RECORD** | START | Waiting for you to open the app and begin; no timer is running |
@@ -204,6 +241,11 @@ The pill is the small dark control that stays above other apps during a session.
 - `lib/widgets/` — deck, playback rules, preview, cards, and onboarding.
 - `test/widget_test.dart` — model round-trips and preview widget tests.
 - `test/app_flow_test.dart` — controller and widget flows using fake native and repository layers.
+- `tool/screenshots/capture_screens_test.dart` — renders the real app screens to `docs/images/screenshots/` without an emulator.
+- `tool/media/build_media.py` — generates the README illustrations, demo video, GIF, and poster under `docs/`.
+- `docs/images/` — banner, workflow and pill illustrations, and real app screenshots.
+- `docs/demo/` — `looptap-demo.mp4`, `looptap-demo.gif`, and `poster.png`.
+- `LICENSE` — MIT + Attribution license covering LoopTap and the owner's other projects.
 - `dist/` — local signed APK output, ignored by Git.
 - `pubspec.yaml`, `README.md` — project metadata and documentation.
 
@@ -265,6 +307,17 @@ Copy-Item build\app\outputs\flutter-apk\app-release.apk dist\LoopTap-1.0.3.apk -
 
 Real-device behavior — Android actually delivering touches through the capture overlay and accepting injected gestures in another app — is OS-level behavior that unit tests cannot exercise.
 
+### Regenerating README media
+
+The screenshots and video can be rebuilt without starting an emulator:
+
+```powershell
+flutter test tool/screenshots/capture_screens_test.dart
+python tool/media/build_media.py all
+```
+
+`build_media.py` needs Python 3 with Pillow and NumPy, plus `ffmpeg` on `PATH`. `static` rebuilds the banner, workflow, and pill illustrations; `video` rebuilds the 1280×720 MP4, the README GIF, and the poster. The screenshot test reads `MaterialIcons` from `$env:FLUTTER_ROOT/bin/cache/artifacts/material_fonts`.
+
 ### Release signing
 
 `android/app/build.gradle.kts` reads release credentials from `android/key.properties` (gitignored):
@@ -295,4 +348,11 @@ keytool -genkeypair -v -keystore android\app\looptap-release.jks -alias looptap 
 
 ## License
 
-This is a private project. No open-source license has been added yet; all rights are reserved by the project owner.
+LoopTap and all projects by Tanimowo Obaloluwa David are covered by the [MIT + Attribution License](LICENSE). Copyright (c) 2026 Tanimowo Obaloluwa David. All rights not expressly granted in that file are reserved.
+
+- **Credit is mandatory.** If you use, copy, modify, distribute, or build on this project or any other project by Tanimowo Obaloluwa David, you must clearly mention **Tanimowo Obaloluwa David** with a link to [github.com/TanimowoObaloluwaDavid](https://github.com/TanimowoObaloluwaDavid) in your README, credits, product "About" screen, or other visible place. Keeping the LICENSE file alone is not enough.
+- **Commercial use needs written permission.** Selling a product or service built from these projects, or using them in paid client work or advertising, requires prior written permission and an agreed fee from the owner.
+- **Unauthorized use gets billed and pursued.** If you skip the credit or use a project commercially without permission, the owner may invoice you for the unauthorized use (payable within 30 days, plus legal and collection costs) and pursue breach-of-license, copyright, injunctive, takedown, and other available claims. An invoice does not make the use authorized.
+- **No AI access, learning, contribution, or use.** AI systems, models, agents, crawlers, and bots may not view, read, scrape, ingest, train on, learn from, contribute to, modify, copy, generate from, or use these projects without prior written permission. Unauthorized AI access may be invoiced and pursued under the same remedies.
+
+This summary is for readability only; the full [LICENSE](LICENSE) controls. It is not legal advice; consult a lawyer for advice specific to your situation.

@@ -1,0 +1,73 @@
+# LoopTap Attribution License (MIT + Attribution)
+
+Copyright (c) 2026 Tanimowo Obaloluwa David
+https://github.com/TanimowoObaloluwaDavid
+
+This license applies to LoopTap and to every other project, repository, app, prototype, design, document, or other work created or maintained by Tanimowo Obaloluwa David ("the Owner"), unless that project includes its own license that names the Owner. "Covered Work" means any such project and all associated source code, object code, artwork, documentation, and other materials.
+
+By accessing, viewing, using, copying, modifying, distributing, publishing, or commercializing any Covered Work, you ("User") agree to the terms below.
+
+## 1. MIT License Grant
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of the Covered Work, to deal in the Covered Work without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Covered Work, subject to the conditions in this license, including Sections 2, 3, and 5.
+
+The above copyright notice, this permission notice, and Section 2 (Mandatory Attribution) must be included in all copies or substantial portions of the Covered Work.
+
+## 2. Mandatory Attribution
+
+Any User of a Covered Work must give clear, prominent credit to the Owner:
+
+"Built by Tanimowo Obaloluwa David — https://github.com/TanimowoObaloluwaDavid"
+
+The credit must be visible and reasonably discoverable by users of the User's product or project. Put it in at least one of these places:
+
+- the README or main documentation page;
+- the product's "About," "Credits," or "Licenses" screen;
+- the website, video description, or other public page that presents the project.
+
+Keeping a copy of this LICENSE file, or leaving a copyright line inside the source code, does not by itself satisfy this section. The User must not remove, hide, obscure, or replace the credit or this license. Forks, private builds, and derivative works are covered too.
+
+## 3. Commercial Use Permission
+
+Commercial use is not granted by this license. You must obtain prior written permission from the Owner and pay the fee agreed in writing before you:
+
+- sell, license, or rent any Covered Work or derivative of it;
+- offer a paid product, subscription, or service that includes or is built from a Covered Work;
+- use a Covered Work in advertising, promotion, or client work for money; or
+- distribute a Covered Work inside a commercial product.
+
+To request permission, contact the Owner through GitHub.
+
+## 4. Unauthorized Use — Invoice and Legal Action
+
+If you use, copy, modify, distribute, or commercialize a Covered Work without giving the credit required by Section 2, or without obtaining permission where Section 3 requires it, you are using it without authorization. The Owner may:
+
+- issue you an invoice for the unauthorized use, payable within 30 days, plus reimbursement of legal and collection costs; and
+- bring a claim for breach of this license, copyright infringement, or any other claim available in law or equity; and
+- seek damages, an injunction, takedown, account or repository termination, and any other remedy available.
+
+Nothing in this section limits the Owner's rights or remedies. An invoice does not make unauthorized use authorized.
+
+## 5. No AI Access, Training, Contribution, or Use
+
+The Owner does not give any artificial-intelligence system, model, agent, crawler, scraper, bot, or automated tool ("AI Tool") permission to access, view, read, scrape, ingest, index, cache, copy, train on, fine-tune on, distil, benchmark, learn from, generate from, contribute to, modify, distribute, or use any Covered Work.
+
+No AI Tool may do any of the following without the Owner's prior written permission:
+
+- view, open, fetch, clone, download, or otherwise access any Covered Work;
+- train, fine-tune, distil, benchmark, evaluate, learn from, or build a dataset from any Covered Work;
+- generate code, text, images, video, audio, or other output from any Covered Work;
+- open issues, pull requests, commits, comments, or any other contribution to any Covered Work; or
+- use any Covered Work in a product, service, dataset, or model.
+
+This restriction applies whether the AI Tool is operated by a person, a company, or another AI, and whether the activity is public, private, personal, research, or commercial. Any such access, contribution, or use is unauthorized. The Owner may invoice the operator for unauthorized access or use under Section 4 and may pursue all available legal and platform remedies, including takedown and account or repository termination.
+
+## 6. Disclaimer of Warranty and Limitation of Liability
+
+THE COVERED WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE OWNER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE COVERED WORK OR THE USE OR OTHER DEALINGS IN THE COVERED WORK.
+
+## 7. General
+
+If any part of this license is found unenforceable, the rest remains in effect. If the Owner does not enforce a term immediately, that is not a waiver of the right to enforce it later. This license is governed by the laws applicable to the Owner's place of residence, without regard to conflict-of-law rules.
+
+Licensing questions, permission requests, and payment arrangements: contact Tanimowo Obaloluwa David through https://github.com/TanimowoObaloluwaDavid.
