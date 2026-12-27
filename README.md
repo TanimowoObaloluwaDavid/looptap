@@ -3,6 +3,7 @@
 ![LoopTap — Record once. Replay on repeat.](docs/images/banner.png)
 
 <p align="center">
+  <a href="https://github.com/TanimowoObaloluwaDavid/looptap/releases/latest"><img alt="Download APK" src="https://img.shields.io/badge/download-APK-FF6B3D?style=flat-square&amp;labelColor=15171C"></a>
   <a href="LICENSE"><img alt="License: MIT + Attribution" src="https://img.shields.io/badge/license-MIT%20%2B%20Attribution-FF6B3D?style=flat-square&amp;labelColor=15171C"></a>
   <img alt="Platform: Android 7.0+" src="https://img.shields.io/badge/platform-Android%207.0%2B-F5F1E8?style=flat-square&amp;labelColor=15171C">
   <img alt="Built with Flutter" src="https://img.shields.io/badge/built%20with-Flutter-FF6B3D?style=flat-square&amp;labelColor=15171C">
@@ -15,6 +16,8 @@
 LoopTap is an Android gesture recorder and auto-repeater built with Flutter. Record a sequence of one-finger taps, holds, and swipes while using another app, then replay that exact motion on a loop with your own speed, delay, and stop rule.
 
 Current release: **1.0.3** (`versionCode 4`), package `com.looptap.looptap`, minimum Android 7.0 (API 24), target Android 16 (API 36).
+
+**Download:** [LoopTap-1.0.3.apk from GitHub Releases](https://github.com/TanimowoObaloluwaDavid/looptap/releases/latest). The APK is attached to the release, not stored in Git.
 
 ## Preview
 
@@ -52,7 +55,7 @@ Record a real sequence once, choose the loop rules, and replay the exact motion 
 
 ## Android APK
 
-The signed APK is kept locally at `dist/LoopTap-1.0.3.apk` (also produced at `build/app/outputs/flutter-apk/app-release.apk`). `dist/` is ignored by Git, so it is not stored in the repository.
+The signed APK is published as a GitHub Release asset: [LoopTap-1.0.3.apk](https://github.com/TanimowoObaloluwaDavid/looptap/releases/latest). The local build stays at `dist/LoopTap-1.0.3.apk` (also produced at `build/app/outputs/flutter-apk/app-release.apk`). `dist/` is ignored by Git, so the APK is not stored in the repository.
 
 | Field | Value |
 | --- | --- |
@@ -67,7 +70,7 @@ The signed APK is kept locally at `dist/LoopTap-1.0.3.apk` (also produced at `bu
 
 ### Copy the APK to the phone
 
-1. Copy `dist/LoopTap-1.0.3.apk` to the phone (USB, cloud drive, or messaging to yourself).
+1. Download [LoopTap-1.0.3.apk](https://github.com/TanimowoObaloluwaDavid/looptap/releases/latest) on the phone (or copy `dist/LoopTap-1.0.3.apk` over USB, cloud drive, or messaging to yourself).
 2. Open it in the phone's file manager.
 3. Allow **Install unknown apps** for that file manager or browser if Android asks.
 4. Install, then open LoopTap.
