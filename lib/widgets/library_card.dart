@@ -79,12 +79,16 @@ class MacroLibraryCard extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        Text(
-                          '${relativeDay(macro.createdAt).toUpperCase()} · ${formatClock(macro.createdAt)}',
-                          style: monoStyle.copyWith(
-                            fontSize: 8.5,
-                            letterSpacing: 1.0,
-                            color: AppColors.faint,
+                        Flexible(
+                          child: Text(
+                            '${relativeDay(macro.createdAt).toUpperCase()} · ${formatClock(macro.createdAt)}',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: monoStyle.copyWith(
+                              fontSize: 8.5,
+                              letterSpacing: 1.0,
+                              color: AppColors.faint,
+                            ),
                           ),
                         ),
                         if (active) ...[

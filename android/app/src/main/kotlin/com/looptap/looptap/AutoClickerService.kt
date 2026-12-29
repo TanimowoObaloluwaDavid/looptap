@@ -101,6 +101,7 @@ class AutoClickerService : AccessibilityService() {
     )
 
     private data class PlaybackMacro(
+        val name: String,
         val strokes: List<PlaybackStroke>,
         val cycleDurationMs: Long
     )
@@ -364,9 +365,29 @@ class AutoClickerService : AccessibilityService() {
         }
     }
 
-    /** STOP button on the pill; cancels a countdown or ends the active session. */
+    /**
+     * STOP button on the pill. Recording finishes and closes; playback stops but
+     * keeps the macro loaded on the pill so START can replay it without reopening the app.
+     */
     private fun handlePillStop() {
-        stopActive()
+        when (state) {
+            EngineState.COUNTDOWN_RECORD, EngineState.RECORDING -> finishRecording()
+            EngineState.COUNTDOWN_PLAY, EngineState.PLAYING -> parkPlayback("stopped")
+            EngineState.IDLE -> Unit
+        }
+    }
+
+    /** Close button on the pill: stop everything and remove the overlay. */
+    private fun handlePillDismiss() {
+        when (state) {
+            EngineState.COUNTDOWN_RECORD, EngineState.RECORDING -> finishRecording()
+            EngineState.COUNTDOWN_PLAY, EngineState.PLAYING -> finishPlayback("dismissed")
+            EngineState.IDLE -> {
+                removeOverlays()
+                clearPlayback()
+                emitStatus()
+            }
+        }
     }
 
     private fun showReadyPill(sessionMode: String) {
@@ -379,9 +400,11 @@ class AutoClickerService : AccessibilityService() {
                 stopEnabled = false
             )
         } else {
+            val name = activePlayback?.name ?: "Take"
+            val speed = activeOptions?.let { speedLabel(it.speed) } ?: "1×"
             pill?.setContent(
                 title = "READY TO PLAY",
-                subtitle = "Open target app · tap START",
+                subtitle = "$name · $speed · tap START",
                 dotColor = COLOR_MINT,
                 startEnabled = true,
                 stopEnabled = false
@@ -620,12 +643,13 @@ class AutoClickerService : AccessibilityService() {
         if (options.mode == "duration") {
             h.postDelayed({
                 if (token == sessionToken && state == EngineState.PLAYING) {
-                    finishPlayback("duration")
+                    parkPlayback("duration")
                 }
             }, options.durationMs)
             tickPlaybackClock(token)
         }
         emitStatus()
+        updatePlaybackPill()
         scheduleLoop(token, 0, startAt)
     }
 
@@ -636,7 +660,7 @@ class AutoClickerService : AccessibilityService() {
         val options = activeOptions ?: return
 
         if (options.mode == "count" && loopIndex >= options.loopCount) {
-            finishPlayback("completed")
+            parkPlayback("completed")
             return
         }
         if (options.mode == "duration" && loopStart >= playbackDeadlineUptime) {
@@ -663,7 +687,7 @@ class AutoClickerService : AccessibilityService() {
         if (isLastCountLoop) {
             h.postAtTime({
                 if (token == sessionToken && state == EngineState.PLAYING) {
-                    finishPlayback("completed")
+                    parkPlayback("completed")
                 }
             }, loopStart + macro.cycleDurationMs + 8)
         } else {
@@ -696,22 +720,23 @@ class AutoClickerService : AccessibilityService() {
 
     private fun updatePlaybackPill() {
         val options = activeOptions ?: return
+        val name = activePlayback?.name ?: "Take"
         val speed = speedLabel(options.speed)
         val title: String
         val subtitle: String
         when (options.mode) {
             "count" -> {
                 title = "PLAYING · LOOP ${currentLoop.coerceAtLeast(1)}/${options.loopCount}"
-                subtitle = "$speed speed · tap STOP to end"
+                subtitle = "$name · $speed · STOP to end"
             }
             "duration" -> {
                 title = "PLAYING · LOOP ${currentLoop.coerceAtLeast(1)}"
                 val left = ceil(max(0L, playbackDeadlineUptime - SystemClock.uptimeMillis()) / 1000.0).toInt()
-                subtitle = "$speed speed · ${left}s left"
+                subtitle = "$name · ${left}s left · $speed"
             }
             else -> {
                 title = "PLAYING · LOOP ${currentLoop.coerceAtLeast(1)}"
-                subtitle = "$speed speed · endless"
+                subtitle = "$name · $speed · endless"
             }
         }
         pill?.setContent(
@@ -723,11 +748,33 @@ class AutoClickerService : AccessibilityService() {
         )
     }
 
+    /**
+     * Stops the current run but keeps the active macro loaded and the pill
+     * visible in READY, so START on the pill can replay it without reopening the app.
+     */
+    private fun parkPlayback(reason: String) {
+        val h = handler ?: return
+        if (state != EngineState.PLAYING && state != EngineState.COUNTDOWN_PLAY) return
+        if (activePlayback == null || activeOptions == null) {
+            finishPlayback(reason)
+            return
+        }
+        sessionToken++
+        h.removeCallbacksAndMessages(null)
+        playbackDeadlineUptime = 0L
+        currentLoop = 0
+        manualWaiting = true
+        mode = "play"
+        state = EngineState.COUNTDOWN_PLAY
+        addPill()
+        showReadyPill("play")
+        emitStatus()
+    }
+
     private fun finishPlayback(reason: String) {
         val h = handler ?: return
         val wasActive = state == EngineState.PLAYING || state == EngineState.COUNTDOWN_PLAY
         if (!wasActive) return
-        val wasPlaying = state == EngineState.PLAYING
         manualWaiting = false
         sessionToken++
         h.removeCallbacksAndMessages(null)
@@ -803,7 +850,8 @@ class AutoClickerService : AccessibilityService() {
             if (strokes.isEmpty()) return null
             val declared = (m.optLong("durationMs", 0L).coerceAtLeast(0L) / speed).toLong()
             val cycle = max(lastEnd, declared).coerceAtLeast(1L)
-            PlaybackMacro(strokes, cycle) to options
+            val name = m.optString("name", "Take").ifBlank { "Take" }
+            PlaybackMacro(name, strokes, cycle) to options
         } catch (_: Exception) {
             null
         }
@@ -953,7 +1001,8 @@ class AutoClickerService : AccessibilityService() {
         val view = FloatingPill(
             this,
             onStart = { handlePillStart() },
-            onStop = { handlePillStop() }
+            onStop = { handlePillStop() },
+            onDismiss = { handlePillDismiss() }
         )
         view.setDragHandleListener(View.OnTouchListener { _, event ->
             val params = pillParams ?: return@OnTouchListener false
@@ -1049,7 +1098,8 @@ class AutoClickerService : AccessibilityService() {
     private class FloatingPill(
         context: Context,
         private val onStart: () -> Unit,
-        private val onStop: () -> Unit
+        private val onStop: () -> Unit,
+        private val onDismiss: () -> Unit
     ) : LinearLayout(context) {
 
         private val titleView: TextView
@@ -1057,6 +1107,7 @@ class AutoClickerService : AccessibilityService() {
         private val dotView: View
         private val startButton: TextView
         private val stopButton: TextView
+        private val closeButton: TextView
         private val gripView: TextView
 
         init {
@@ -1097,13 +1148,15 @@ class AutoClickerService : AccessibilityService() {
                 typeface = android.graphics.Typeface.create("monospace", android.graphics.Typeface.BOLD)
                 letterSpacing = 0.08f
                 maxLines = 1
+                ellipsize = android.text.TextUtils.TruncateAt.END
                 includeFontPadding = false
             }
             subtitleView = TextView(context).apply {
                 setTextColor(COLOR_TEXT)
-                textSize = 13f
+                textSize = 12f
                 typeface = android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL)
                 maxLines = 1
+                ellipsize = android.text.TextUtils.TruncateAt.END
                 includeFontPadding = false
                 setPadding(0, dp(2), 0, 0)
             }
@@ -1144,11 +1197,29 @@ class AutoClickerService : AccessibilityService() {
             val stopParams = LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT)
             stopParams.marginStart = dp(6)
 
+            closeButton = TextView(context).apply {
+                text = "✕"
+                contentDescription = "Close controller"
+                setTextColor(COLOR_MUTED)
+                textSize = 13f
+                typeface = android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.BOLD)
+                gravity = Gravity.CENTER
+                minWidth = dp(32)
+                minHeight = dp(32)
+                setPadding(dp(6), dp(8), dp(6), dp(8))
+                isClickable = true
+                isFocusable = true
+                setOnClickListener { onDismiss() }
+            }
+            val closeParams = LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT)
+            closeParams.marginStart = dp(2)
+
             addView(gripView)
             addView(dotView)
             addView(textColumn)
             addView(startButton, startParams)
             addView(stopButton, stopParams)
+            addView(closeButton, closeParams)
         }
 
         fun setDragHandleListener(listener: OnTouchListener) {

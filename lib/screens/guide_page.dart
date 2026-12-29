@@ -73,7 +73,7 @@ class GuidePage extends StatelessWidget {
             title: 'Stop or steer',
             icon: Icons.stop_rounded,
             color: AppColors.accentBright,
-            body: 'The floating pill shows what is happening: START waits for you, then becomes STOP while it runs. Tap STOP to finish, or drag the pill by its grip if it covers a target. Count and Timed modes stop by themselves; Endless keeps going until you say when.',
+            body: 'The floating pill has its own START and STOP buttons. Tap START when you are ready, and STOP whenever you want. After playback stops, the pill returns to READY with the same take loaded so you can replay without reopening LoopTap. Drag it by the grip if it covers something, or tap ✕ to close it. Count and Timed modes stop by themselves; Endless keeps going until you tap STOP.',
           ),
           const SizedBox(height: 22),
           const _GuideSectionTitle(
@@ -94,7 +94,7 @@ class GuidePage extends StatelessWidget {
           const SizedBox(height: 22),
           Center(
             child: Text(
-              'LOOPTAP 1.0.3  ·  MADE FOR ANDROID',
+              'LOOPTAP 1.1.0  ·  MADE FOR ANDROID',
               style: monoStyle.copyWith(
                 fontSize: 8.5,
                 letterSpacing: 1.2,
