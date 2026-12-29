@@ -7,7 +7,7 @@
   <a href="LICENSE"><img alt="License: MIT + Attribution" src="https://img.shields.io/badge/license-MIT%20%2B%20Attribution-FF6B3D?style=flat-square&amp;labelColor=15171C"></a>
   <img alt="Platform: Android 7.0+" src="https://img.shields.io/badge/platform-Android%207.0%2B-F5F1E8?style=flat-square&amp;labelColor=15171C">
   <img alt="Built with Flutter" src="https://img.shields.io/badge/built%20with-Flutter-FF6B3D?style=flat-square&amp;labelColor=15171C">
-  <img alt="Version 1.0.3" src="https://img.shields.io/badge/version-1.0.3-F5F1E8?style=flat-square&amp;labelColor=15171C">
+  <img alt="Version 1.0.4" src="https://img.shields.io/badge/version-1.0.4-F5F1E8?style=flat-square&amp;labelColor=15171C">
   <img alt="No INTERNET permission" src="https://img.shields.io/badge/INTERNET%20permission-none-FF6B3D?style=flat-square&amp;labelColor=15171C">
 </p>
 
@@ -15,9 +15,9 @@
 
 LoopTap is an Android gesture recorder and auto-repeater built with Flutter. Record a sequence of one-finger taps, holds, and swipes while using another app, then replay that exact motion on a loop with your own speed, delay, and stop rule.
 
-Current release: **1.0.3** (`versionCode 4`), package `com.looptap.looptap`, minimum Android 7.0 (API 24), target Android 16 (API 36).
+Current release: **1.0.4** (`versionCode 5`), package `com.looptap.looptap`, minimum Android 7.0 (API 24), target Android 16 (API 36).
 
-**Download:** [LoopTap-1.0.3.apk from GitHub Releases](https://github.com/TanimowoObaloluwaDavid/looptap/releases/latest). The APK is attached to the release, not stored in Git.
+**Download:** [LoopTap-1.0.4.apk from GitHub Releases](https://github.com/TanimowoObaloluwaDavid/looptap/releases/latest). The APK is attached to the release, not stored in Git.
 
 ## Preview
 
@@ -55,22 +55,22 @@ Record a real sequence once, choose the loop rules, and replay the exact motion 
 
 ## Android APK
 
-The signed APK is published as a GitHub Release asset: [LoopTap-1.0.3.apk](https://github.com/TanimowoObaloluwaDavid/looptap/releases/latest). The local build stays at `dist/LoopTap-1.0.3.apk` (also produced at `build/app/outputs/flutter-apk/app-release.apk`). `dist/` is ignored by Git, so the APK is not stored in the repository.
+The signed APK is published as a GitHub Release asset: [LoopTap-1.0.4.apk](https://github.com/TanimowoObaloluwaDavid/looptap/releases/latest). The local build stays at `dist/LoopTap-1.0.4.apk` (also produced at `build/app/outputs/flutter-apk/app-release.apk`). `dist/` is ignored by Git, so the APK is not stored in the repository.
 
 | Field | Value |
 | --- | --- |
 | Package | `com.looptap.looptap` |
-| Version | `1.0.3` (versionCode `4`) |
+| Version | `1.0.4` (versionCode `5`) |
 | Min / target SDK | 24 / 36 |
-| APK SHA-256 | `605FCD75309DE89F55C4B3C29735AC2C797265466BB46ED3D9C03367B35F28AA` |
+| APK SHA-256 | `8E4AC7327DCC3546A073DC82956FA4D52F7BB57939AF60CFBFF4F7912E582747` |
 
-`apksigner verify dist/LoopTap-1.0.3.apk` passes with the project's local release key. The keystore and its passwords are not in the repository.
+`apksigner verify dist/LoopTap-1.0.4.apk` passes with the project's local release key. The keystore and its passwords are not in the repository.
 
 ## Install
 
 ### Copy the APK to the phone
 
-1. Download [LoopTap-1.0.3.apk](https://github.com/TanimowoObaloluwaDavid/looptap/releases/latest) on the phone (or copy `dist/LoopTap-1.0.3.apk` over USB, cloud drive, or messaging to yourself).
+1. Download [LoopTap-1.0.4.apk](https://github.com/TanimowoObaloluwaDavid/looptap/releases/latest) on the phone (or copy `dist/LoopTap-1.0.4.apk` over USB, cloud drive, or messaging to yourself).
 2. Open it in the phone's file manager.
 3. Allow **Install unknown apps** for that file manager or browser if Android asks.
 4. Install, then open LoopTap.
@@ -78,7 +78,7 @@ The signed APK is published as a GitHub Release asset: [LoopTap-1.0.3.apk](https
 ### Install over USB with ADB
 
 ```powershell
-adb install -r dist\LoopTap-1.0.3.apk
+adb install -r dist\LoopTap-1.0.4.apk
 ```
 
 ### If Play Protect blocks the install
@@ -299,7 +299,7 @@ flutter build apk --release
 Copy the built APK to the local distribution folder when making a release:
 
 ```powershell
-Copy-Item build\app\outputs\flutter-apk\app-release.apk dist\LoopTap-1.0.3.apk -Force
+Copy-Item build\app\outputs\flutter-apk\app-release.apk dist\LoopTap-1.0.4.apk -Force
 ```
 
 ### Automated checks
@@ -344,6 +344,8 @@ keytool -genkeypair -v -keystore android\app\looptap-release.jks -alias looptap 
 
 | Version | Changes |
 | --- | --- |
+| **1.0.4** (`+5`) | Split the floating pill's control into separate **START** and **STOP** buttons, each enabled only when the state can act. |
+| **1.0.4** (`+5`) | Split the floating pill's control into separate **START** and **STOP** buttons, each enabled only when the state can act. |
 | **1.0.3** (`+4`) | Replaced fixed record/play countdowns with a manual **READY → START / STOP** floating pill. Updated Guide copy and README. |
 | **1.0.2** (`+3`) | Made the capture overlay fully invisible during each forwarded live tap so overlay-sensitive apps accept recorded touches. |
 | **1.0.1** (`+2`) | Fixed a bug where the capture view never accepted touches, added the forward watchdog, and switched to a project-local release signing key. |

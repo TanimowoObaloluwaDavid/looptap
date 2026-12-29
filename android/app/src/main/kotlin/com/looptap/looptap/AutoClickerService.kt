@@ -345,28 +345,28 @@ class AutoClickerService : AccessibilityService() {
         }
     }
 
-    /** The pill's single button: START while parked, STOP/CANCEL at every other moment. */
-    private fun handlePillAction() {
+    /** START button on the pill; only fires while parked waiting for manual START. */
+    private fun handlePillStart() {
         when (state) {
             EngineState.COUNTDOWN_RECORD -> {
                 if (manualWaiting) {
                     manualWaiting = false
                     beginRecordingCapture(sessionToken)
-                } else {
-                    stopActive()
                 }
             }
             EngineState.COUNTDOWN_PLAY -> {
                 if (manualWaiting) {
                     manualWaiting = false
                     beginPlayback(sessionToken)
-                } else {
-                    stopActive()
                 }
             }
-            EngineState.RECORDING, EngineState.PLAYING -> stopActive()
-            EngineState.IDLE -> Unit
+            else -> Unit
         }
+    }
+
+    /** STOP button on the pill; cancels a countdown or ends the active session. */
+    private fun handlePillStop() {
+        stopActive()
     }
 
     private fun showReadyPill(sessionMode: String) {
@@ -375,14 +375,16 @@ class AutoClickerService : AccessibilityService() {
                 title = "READY TO RECORD",
                 subtitle = "Open target app · tap START",
                 dotColor = COLOR_ACCENT,
-                stopLabel = "START"
+                startEnabled = true,
+                stopEnabled = false
             )
         } else {
             pill?.setContent(
                 title = "READY TO PLAY",
                 subtitle = "Open target app · tap START",
                 dotColor = COLOR_MINT,
-                stopLabel = "START"
+                startEnabled = true,
+                stopEnabled = false
             )
         }
     }
@@ -406,7 +408,8 @@ class AutoClickerService : AccessibilityService() {
                 title = "GET READY",
                 subtitle = "${seconds}s · open your target app",
                 dotColor = COLOR_ACCENT,
-                stopLabel = "CANCEL"
+                startEnabled = false,
+                stopEnabled = true
             )
         }
         h.postDelayed({ tickRecordCountdown(token) }, 100)
@@ -517,7 +520,8 @@ class AutoClickerService : AccessibilityService() {
             title = "RECORDING",
             subtitle = if (count == 0) "Tap anywhere to begin" else "$count touch${if (count == 1) "" else "es"} captured",
             dotColor = COLOR_REC,
-            stopLabel = "STOP"
+            startEnabled = false,
+            stopEnabled = true
         )
     }
 
@@ -594,7 +598,8 @@ class AutoClickerService : AccessibilityService() {
                 title = "PLAYBACK IN ${seconds}",
                 subtitle = "Switch to your target app",
                 dotColor = COLOR_MINT,
-                stopLabel = "CANCEL"
+                startEnabled = false,
+                stopEnabled = true
             )
         }
         h.postDelayed({ tickPlayCountdown(token) }, 80)
@@ -709,7 +714,13 @@ class AutoClickerService : AccessibilityService() {
                 subtitle = "$speed speed · endless"
             }
         }
-        pill?.setContent(title, subtitle, COLOR_MINT, "STOP")
+        pill?.setContent(
+            title = title,
+            subtitle = subtitle,
+            dotColor = COLOR_MINT,
+            startEnabled = false,
+            stopEnabled = true
+        )
     }
 
     private fun finishPlayback(reason: String) {
@@ -939,7 +950,11 @@ class AutoClickerService : AccessibilityService() {
     private fun addPill() {
         if (pill != null) return
         val wm = windowManager ?: return
-        val view = FloatingPill(this) { handlePillAction() }
+        val view = FloatingPill(
+            this,
+            onStart = { handlePillStart() },
+            onStop = { handlePillStop() }
+        )
         view.setDragHandleListener(View.OnTouchListener { _, event ->
             val params = pillParams ?: return@OnTouchListener false
             val currentPill = pill ?: return@OnTouchListener false
@@ -1033,12 +1048,14 @@ class AutoClickerService : AccessibilityService() {
 
     private class FloatingPill(
         context: Context,
+        private val onStart: () -> Unit,
         private val onStop: () -> Unit
     ) : LinearLayout(context) {
 
         private val titleView: TextView
         private val subtitleView: TextView
         private val dotView: View
+        private val startButton: TextView
         private val stopButton: TextView
         private val gripView: TextView
 
@@ -1067,6 +1084,7 @@ class AutoClickerService : AccessibilityService() {
             val dotParams = LayoutParams(dotSize, dotSize)
             dotParams.marginStart = dp(2)
             dotParams.marginEnd = dp(7)
+            dotView.layoutParams = dotParams
 
             val textColumn = LinearLayout(context).apply {
                 orientation = VERTICAL
@@ -1092,6 +1110,23 @@ class AutoClickerService : AccessibilityService() {
             textColumn.addView(titleView)
             textColumn.addView(subtitleView)
 
+            startButton = TextView(context).apply {
+                text = "START"
+                setTextColor(COLOR_MINT)
+                textSize = 11f
+                typeface = android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.BOLD)
+                letterSpacing = 0.06f
+                gravity = Gravity.CENTER
+                minWidth = dp(54)
+                setPadding(dp(10), dp(10), dp(10), dp(10))
+                background = pillButtonBackground(COLOR_MINT)
+                isClickable = true
+                isFocusable = true
+                setOnClickListener { onStart() }
+            }
+            val startParams = LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT)
+            startParams.marginStart = dp(8)
+
             stopButton = TextView(context).apply {
                 text = "STOP"
                 setTextColor(COLOR_INK)
@@ -1099,22 +1134,20 @@ class AutoClickerService : AccessibilityService() {
                 typeface = android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.BOLD)
                 letterSpacing = 0.06f
                 gravity = Gravity.CENTER
-                minWidth = dp(62)
-                setPadding(dp(12), dp(10), dp(12), dp(10))
-                background = GradientDrawable().apply {
-                    cornerRadius = dp(21).toFloat()
-                    setColor(COLOR_ACCENT)
-                }
+                minWidth = dp(54)
+                setPadding(dp(10), dp(10), dp(10), dp(10))
+                background = pillButtonBackground(COLOR_ACCENT)
                 isClickable = true
                 isFocusable = true
                 setOnClickListener { onStop() }
             }
             val stopParams = LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT)
-            stopParams.marginStart = dp(10)
+            stopParams.marginStart = dp(6)
 
             addView(gripView)
-            addView(dotView, dotParams)
+            addView(dotView)
             addView(textColumn)
+            addView(startButton, startParams)
             addView(stopButton, stopParams)
         }
 
@@ -1122,7 +1155,13 @@ class AutoClickerService : AccessibilityService() {
             gripView.setOnTouchListener(listener)
         }
 
-        fun setContent(title: String, subtitle: String, dotColor: Int, stopLabel: String) {
+        fun setContent(
+            title: String,
+            subtitle: String,
+            dotColor: Int,
+            startEnabled: Boolean,
+            stopEnabled: Boolean
+        ) {
             titleView.text = title
             subtitleView.text = subtitle
             (dotView.background as? GradientDrawable)?.setColor(dotColor)
@@ -1132,7 +1171,23 @@ class AutoClickerService : AccessibilityService() {
                         setColor(dotColor)
                     }
                 }
-            stopButton.text = stopLabel
+            styleButton(startButton, startEnabled, COLOR_MINT)
+            styleButton(stopButton, stopEnabled, COLOR_ACCENT)
+        }
+
+        private fun styleButton(button: TextView, enabled: Boolean, color: Int) {
+            button.isEnabled = enabled
+            button.isClickable = enabled
+            button.alpha = if (enabled) 1f else 0.35f
+            (button.background as? GradientDrawable)?.setColor(color)
+                ?: run { button.background = pillButtonBackground(color) }
+        }
+
+        private fun pillButtonBackground(color: Int): GradientDrawable {
+            return GradientDrawable().apply {
+                cornerRadius = dp(21).toFloat()
+                setColor(color)
+            }
         }
 
         private fun dp(value: Int): Int =
